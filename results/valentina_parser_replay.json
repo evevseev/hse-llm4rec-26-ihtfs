@@ -1,0 +1,12 @@
+{
+  "scope": "June development replay using team June A replies",
+  "evaluator_source": "https://github.com/PlastininaVA/hse-llm4rec-26-ihtfs/tree/84090fc604810049bcc14b386091d1e8423b949d/session3",
+  "source_input_directory": "session2/outputs/june_a",
+  "source_responses_sha256": "0fdea9e20a77fddba450dec00b9dd90710c21326411401376fee8852ef1ef1ab",
+  "equal_to_published_json": {
+    "per_user.json": true,
+    "metrics.json": true,
+    "failure_analysis.json": true
+  },
+  "matched_user_method_records": 700
+}

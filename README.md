@@ -6,6 +6,9 @@ HSE coursework (2026), LLM4Rec: AI-Assisted Recommender Systems.
 
 - Roman Dmitrievich Zenin
 - Evgeny Vasilyevich Evseev
+- Valentina Aleksandrovna Plastinina
+
+Valentina compared strict and robust parsing on the June development cohort and checked nDCG@10 by hand for one user. [Session 3 code and results](https://github.com/PlastininaVA/hse-llm4rec-26-ihtfs/tree/84090fc604810049bcc14b386091d1e8423b949d/session3).
 
 ## Research question
 
