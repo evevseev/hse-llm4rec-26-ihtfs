@@ -71,6 +71,10 @@ def needs_model_call(gate_selected: bool, recency_prefix: list[str], k: int = TO
     return gate_selected and len(recency_prefix) < k
 
 
+def actual_model_generate_invocations(rows: list[dict]) -> int:
+    return sum(row['model_generate_invocations'] for row in rows)
+
+
 def fill_after_prefix(prefix: list[str], tail: list[str], k: int = TOP_K) -> list[str]:
     """Keep the fixed recency prefix, then append unseen IDs in tail order."""
     result = list(prefix[:k])
@@ -109,7 +113,7 @@ def finalize_user_ranking(frozen: dict, response: dict | None
     if qwen_order != response.get('ranked_ids') or failure != response.get('failure_reason'):
         raise ValueError('Saved parser decision does not reproduce')
     if (bool(failure) != bool(response.get('used_rrf_fallback')) or
-            response.get('parser_accepted') != (failure is None) or not response.get('model_call_attempted')):
+            response.get('parser_accepted') != (failure is None)):
         raise ValueError('Saved fallback flag does not match parser result')
     if failure:
         return control, control, 'rrf_fallback', failure
@@ -331,6 +335,7 @@ def prepare(protocol_path: Path, data_dir: Path, output_dir: Path) -> dict:
         'protocol_sha256': context['protocol_sha256'],
         'source_sha256': context['protocol']['source_sha256'],
         'users_file_sha256': context['users_sha256'],
+        'python': sys.version.split()[0],
         'official_user_count': len(context['users']),
         'eligible_asset_count': len(context['assets']),
         'selected_gate_count': len(gate_users),
@@ -404,9 +409,18 @@ def worker(output_dir: Path, model_dir: Path, device: str, max_users: int) -> in
     prefix_allowed_tokens_fn = make_prefix_allowed_tokens_fn(generator.tokenizer)
     constraint_setup_seconds = time.perf_counter() - constraint_started
     generation_seconds = 0.0
+    model_generate_calls = 0
+    original_generate = generator.model.generate
+
+    def counted_generate(*args, **kwargs):
+        nonlocal model_generate_calls
+        model_generate_calls += 1
+        return original_generate(*args, **kwargs)
+
+    generator.model.generate = counted_generate
     block_started = time.perf_counter()
     for frozen in pending:
-        attempted = True
+        calls_before = model_generate_calls
         try:
             result = generator.generate(
                 frozen['prompt'], experiment.MAX_NEW_TOKENS,
@@ -420,7 +434,7 @@ def worker(output_dir: Path, model_dir: Path, device: str, max_users: int) -> in
                 'protocol_sha256': sha256_file(output_dir / 'protocol.json'),
                 'prompt_sha256': frozen['prompt_sha256'],
                 'candidate_order_sha256': frozen['candidate_order_sha256'],
-                'model_call_attempted': attempted,
+                'model_generate_invocations': model_generate_calls - calls_before,
                 'raw_response': raw,
                 'raw_response_sha256': sha256_bytes(raw.encode('utf-8')),
                 'input_tokens': result['input_tokens'],
@@ -433,14 +447,13 @@ def worker(output_dir: Path, model_dir: Path, device: str, max_users: int) -> in
             }
         except Exception as error:
             oversized = isinstance(error, ValueError) and str(error) == 'oversized_context'
-            attempted = not oversized
             reason = 'oversized_context' if oversized else f'generation_error:{type(error).__name__}:{error}'
             response = {
                 'user_id': frozen['user_id'],
                 'protocol_sha256': sha256_file(output_dir / 'protocol.json'),
                 'prompt_sha256': frozen['prompt_sha256'],
                 'candidate_order_sha256': frozen['candidate_order_sha256'],
-                'model_call_attempted': attempted,
+                'model_generate_invocations': model_generate_calls - calls_before,
                 'raw_response': None,
                 'raw_response_sha256': None,
                 'input_tokens': None,
@@ -534,7 +547,7 @@ def finalize(output_dir: Path) -> dict:
             'gate_selected_by_history': frozen['gate_selected'],
             'prefix_length': len(frozen['recency_prefix']),
             'call_required': frozen['call_required'],
-            'model_call_attempted': response.get('model_call_attempted', False) if response else False,
+            'model_generate_invocations': response['model_generate_invocations'] if response else 0,
             'ranking_source': source,
             'prompt_sha256': frozen['prompt_sha256'] if response else None,
             'raw_response_sha256': response.get('raw_response_sha256') if response else None,
@@ -557,7 +570,7 @@ def finalize(output_dir: Path) -> dict:
 
     settings = read_json(output_dir / 'inference_settings.json')
     timings = experiment.read_jsonl(output_dir / 'block_timings.jsonl')
-    calls = sum(bool(row.get('model_call_attempted')) for row in response_rows)
+    calls = actual_model_generate_invocations(response_rows)
     manifest = {
         'status': 'completed',
         'method': METHOD_NAME,
@@ -656,7 +669,7 @@ def run(output_dir: Path, model_dir: Path, device: str, block_size: int,
     response_rows = experiment.read_jsonl(response_path)
     response_users = {row['user_id'] for row in response_rows}
     complete = response_users == set(selection['call_required_users'])
-    call_attempts = sum(bool(row.get('model_call_attempted')) for row in response_rows)
+    call_attempts = actual_model_generate_invocations(response_rows)
     state = {
         'status': 'completed' if complete else 'partial',
         'protocol_sha256': sha256_file(output_dir / 'protocol.json'),
