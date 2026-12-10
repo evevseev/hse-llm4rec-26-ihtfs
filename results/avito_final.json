@@ -1,0 +1,79 @@
+{
+  "scope": "Official AVITO submission",
+  "evaluator": {
+    "method": "recency_prefix_selective",
+    "protocol_sha256": "ed65b0fe223f6c0821d98e7a6bd4fa2cc419d1485d69bab4c49b090348e84b76",
+    "predictions_sha256": "6d5e7f8ce0196a16c37faebba948aaadb79a97033bbd85810e053a6d687cfb26",
+    "excluded_rows": {
+      "reconstructed_initial_position_rows": 38019
+    },
+    "metrics": {
+      "users": 1000,
+      "nonempty_truth_users": 149,
+      "empty_truth_users": 851,
+      "ndcg_at_10": 0.06724188855718924,
+      "ndcg_at_10_nonempty": 0.4512878426656996
+    }
+  },
+  "encoder": 0.06525523165570854,
+  "matched_control": 0.06740904901215546,
+  "delta_vs_encoder": 0.001986656901480699,
+  "changed_scores_better": 0,
+  "changed_scores_worse": 1,
+  "calls": 108,
+  "accepted": 93,
+  "csv_users_verified": 1000,
+  "run_commit": "083ba8c574871765e6f973bffacd2da94e6db9a9",
+  "controls": {
+    "cbf": {
+      "users": 1000,
+      "nonempty_truth_users": 149,
+      "empty_truth_users": 851,
+      "ndcg_at_10": 0.03207602198859759,
+      "ndcg_at_10_nonempty": 0.21527531535971536
+    },
+    "latest_buy": {
+      "users": 1000,
+      "nonempty_truth_users": 149,
+      "empty_truth_users": 851,
+      "ndcg_at_10": 0.06558024052531937,
+      "ndcg_at_10_nonempty": 0.44013584245180787
+    },
+    "latest_buy_or_sell": {
+      "users": 1000,
+      "nonempty_truth_users": 149,
+      "empty_truth_users": 851,
+      "ndcg_at_10": 0.06426977017007388,
+      "ndcg_at_10_nonempty": 0.43134073939646894
+    },
+    "popularity": {
+      "users": 1000,
+      "nonempty_truth_users": 149,
+      "empty_truth_users": 851,
+      "ndcg_at_10": 0.020800467154009163,
+      "ndcg_at_10_nonempty": 0.13960045069804808
+    },
+    "prompt_order": {
+      "users": 1000,
+      "nonempty_truth_users": 149,
+      "empty_truth_users": 851,
+      "ndcg_at_10": 0.014775732422202514,
+      "ndcg_at_10_nonempty": 0.09916598941075513
+    },
+    "recency_prefix_rrf_control": {
+      "users": 1000,
+      "nonempty_truth_users": 149,
+      "empty_truth_users": 851,
+      "ndcg_at_10": 0.06740904901215546,
+      "ndcg_at_10_nonempty": 0.45240972491379494
+    },
+    "rrf": {
+      "users": 1000,
+      "nonempty_truth_users": 149,
+      "empty_truth_users": 851,
+      "ndcg_at_10": 0.045785571635581064,
+      "ndcg_at_10_nonempty": 0.3072857156750407
+    }
+  },
+  "run_wall_seconds": 1502.61
+}
