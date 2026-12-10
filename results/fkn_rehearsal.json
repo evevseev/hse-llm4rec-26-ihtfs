@@ -1,0 +1,87 @@
+{
+  "scope": "FKN 500-user rehearsal",
+  "users_checked": 500,
+  "response_records": 55,
+  "actual_model_calls": 55,
+  "accepted": 54,
+  "predictions_sha256": "ce84035f65e73da9884dbc78b7b152da31b198df0a170cc56107d1e8aafa26c5",
+  "metrics": {
+    "users": 500,
+    "nonempty_truth_users": 71,
+    "empty_truth_users": 429,
+    "ndcg_at_10": 0.06655591727260182,
+    "ndcg_at_10_nonempty": 0.46870364276480153
+  },
+  "matched_control": {
+    "users": 500,
+    "nonempty_truth_users": 71,
+    "empty_truth_users": 429,
+    "ndcg_at_10": 0.06727954723972904,
+    "ndcg_at_10_nonempty": 0.4737996284487961
+  },
+  "changed_rankings": 54,
+  "better": 0,
+  "worse": 2,
+  "same": 498,
+  "run_wall_seconds": 741.48,
+  "wall_scope": "Inference run and CSV finalization; excludes input preparation and evaluator",
+  "inference_code_commit": "ee65b2f4a2a88d302e1a5266917c11b5fcaf7c0c",
+  "comparison": {
+    "cbf": {
+      "source": "local four-method run, reproduced supplied value",
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.03514069545467427,
+      "ndcg_at_10_nonempty": 0.24746968630052305
+    },
+    "latest_buy": {
+      "source": "local four-method run, reproduced supplied value",
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.06422460274011026,
+      "ndcg_at_10_nonempty": 0.45228593478950885
+    },
+    "latest_buy_or_sell": {
+      "source": "local four-method run, reproduced supplied value",
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.06188902166385887,
+      "ndcg_at_10_nonempty": 0.4358381807314005
+    },
+    "popularity": {
+      "source": "local four-method run, reproduced supplied value",
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.020069146890932102,
+      "ndcg_at_10_nonempty": 0.14133202035867679
+    },
+    "llmrec_encoder": {
+      "source": "supplied FKN reference",
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.048510671017053884,
+      "ndcg_at_10_nonempty": 0.34162444378206963
+    },
+    "llmrank": {
+      "source": "supplied FKN reference",
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.035038484130343765,
+      "ndcg_at_10_nonempty": 0.24674988824185753
+    },
+    "recency_prefix_rrf_control": {
+      "source": "local official FKN evaluator, CPU matched control",
+      "users": 500,
+      "nonempty_truth_users": 71,
+      "empty_truth_users": 429,
+      "ndcg_at_10": 0.06727954723972904,
+      "ndcg_at_10_nonempty": 0.4737996284487961
+    }
+  }
+}
