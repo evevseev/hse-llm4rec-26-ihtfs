@@ -175,26 +175,54 @@ def _main_users(data_dir: Path, max_users: int) -> list[str]:
     return starter.select_users(profiles, history, 'warm', max_users, None)
 
 
+def select_long_history_users(users: list[str], history: dict, count: int = 20
+                               ) -> tuple[list[str], dict[str, int]]:
+    """Select a fixed count using only distinct pre-cutoff historical Buy assets.
+
+    Ties retain the deterministic cohort order returned by the course starter.
+    """
+    if count < 0 or count > len(users):
+        raise ValueError('Selection count must be between zero and cohort size')
+    history_lengths = {uid: len(history.get(uid, {})) for uid in users}
+    cohort_position = {uid: index for index, uid in enumerate(users)}
+    selected = sorted(users, key=lambda uid: (-history_lengths[uid], cohort_position[uid]))[:count]
+    return selected, history_lengths
+
+
 def build_run(output_dir: Path, data_dir: Path, split: str = 'dev_may', max_users: int = 100) -> dict:
     """Prepare frozen pools/prompts; model calls are only made by the separate run command."""
     preprocessing_started = time.perf_counter()
     output_dir.mkdir(parents=True, exist_ok=True)
-    if split not in ('dev_may', 'main_a', 'main_b'):
-        raise ValueError('split must be dev_may, main_a, or main_b')
+    if split not in ('dev_may', 'main_a', 'main_b', 'april_selective'):
+        raise ValueError('split must be dev_may, main_a, main_b, or april_selective')
     if max_users != 100:
         raise ValueError('The frozen Session 1 cohort size is 100')
-    cutoff = '2021-05-01' if split == 'dev_may' else '2021-06-01'
+    cutoff = {
+        'dev_may': '2021-05-01',
+        'main_a': '2021-06-01',
+        'main_b': '2021-06-01',
+        'april_selective': '2021-04-01',
+    }[split]
     cutoff_start = date.fromisoformat(cutoff)
     label_end = date.fromordinal(cutoff_start.toordinal() + 30).isoformat()
     assets, profiles, history, truth, end, excluded = starter.load_data(data_dir, cutoff, 30)
-    all_warm_users = starter.select_users(profiles, history, 'warm', 0, None)
-    main_users = _main_users(data_dir, 100)
     if split == 'dev_may':
+        all_warm_users = starter.select_users(profiles, history, 'warm', 0, None)
+        main_users = [] if split == 'april_selective' else _main_users(data_dir, 100)
         users = [uid for uid in all_warm_users if uid not in set(main_users)][:100]
         if len(users) != 100:
             raise ValueError(f'Only {len(users)} disjoint warm development users are available')
+    elif split == 'april_selective':
+        main_users = []
+        users = starter.select_users(profiles, history, 'warm', max_users, None)
+        if len(users) != max_users:
+            raise ValueError(f'Only {len(users)} warm April users are available')
     else:
+        main_users = [] if split == 'april_selective' else _main_users(data_dir, 100)
         users = main_users
+    qwen_users, history_lengths = select_long_history_users(
+        users, history, 20 if split == 'april_selective' else 0)
+    qwen_user_set = set(qwen_users)
     features = {isin: starter.tokens(row) for isin, row in assets.items()}
     popularity = starter.popularity_scores(history, assets)
     contexts, baseline = starter.contexts_for(users, assets, profiles, history, features,
@@ -272,6 +300,9 @@ def build_run(output_dir: Path, data_dir: Path, split: str = 'dev_may', max_user
             'prompt': prompt,
             'prompt_sha256': hashlib.sha256(prompt.encode('utf-8')).hexdigest(),
         }
+        if split == 'april_selective':
+            record.update(history_distinct_buy_assets=history_lengths[uid],
+                          selected_for_qwen=uid in qwen_user_set)
         records.append(record)
         relevant = set(truth.get(uid, set())) & eligible
         labels_records.append({'user_id': uid, 'relevant_ids': sorted(relevant)})
@@ -300,6 +331,20 @@ def build_run(output_dir: Path, data_dir: Path, split: str = 'dev_may', max_user
         'preprocessing_seconds': time.perf_counter() - preprocessing_started,
         'empty_truth_is_zero': True,
     }
+    if split == 'april_selective':
+        del config['dev_disjoint_from_main'], config['main_cohort_users']
+        config['source_code_sha256']['session2_april_selective.py'] = sha256_file(
+            Path(__file__).resolve().with_name('april_selective.py'))
+        config['selection_policy'] = {
+            'method': 'selective_qwen_by_pre_cutoff_history_length',
+            'history_definition': 'number of distinct assets in the starter pre-cutoff Buy-history counter',
+            'selected_user_count': 20,
+            'selected_users': qwen_users,
+            'tie_break': 'original deterministic warm-user cohort order from course starter',
+            'unselected_ranking': 'RRF Top-10; no model call',
+            'invalid_or_failed_selected_response': 'RRF Top-10',
+            'label_window_used_for_selection': False,
+        }
     protocol_hash = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
     for record in records:
         record['protocol_hash'] = protocol_hash

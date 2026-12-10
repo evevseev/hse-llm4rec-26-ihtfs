@@ -135,6 +135,38 @@ data/venv/bin/python session2/june_b.py compare \
   --a-dir session2/outputs/june_a --b-dir session2/outputs/june_b
 ```
 
+## April selective-Qwen holdout
+
+This separate 100-user experiment freezes the April 1 cutoff and April label
+window before inference. The cohort is the course starter's deterministic 100
+warm users at that cutoff. The gate counts distinct assets in each user's
+pre-cutoff Buy history. The 20 users with the longest histories are selected,
+with ties kept in the starter cohort order. The other 80 users receive RRF without a model
+call. A failed or invalid selected-user response also falls back to RRF. The
+selection rule does not use April labels.
+
+Install the JSON constraint dependency into the existing environment, then
+prepare the frozen inputs. Inspect `selection_manifest.json` and the protocol
+selection fields before inference; do not inspect `labels.jsonl` until the run
+is complete. `run` makes only the 20 selected model attempts and automatically
+writes the all-user comparison with RRF when complete. It resumes from saved
+responses after interruption.
+
+```bash
+uv pip install --python data/venv/bin/python -r session3/requirements.txt
+data/venv/bin/python session2/april_selective.py prepare \
+  --data-dir data/FAR-Trans \
+  --output-dir session2/outputs/april_selective
+data/venv/bin/python session2/april_selective.py run \
+  --output-dir session2/outputs/april_selective --device auto
+```
+
+The output `comparison.json` reports all-user nDCG@10 for the four classical
+baselines, RRF, and the selective policy, along with call reduction, validation
+fallbacks, timing, and per-user rankings. `--max-new-users 2` is available for
+a limited smoke run; it will not produce a final comparison until all 20
+selected responses are complete.
+
 ## Separate post-hoc fence-removal analysis
 
 `posthoc_fence_repair.py` reads the saved A/B outputs only. It removes exactly

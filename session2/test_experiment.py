@@ -37,6 +37,13 @@ class PoolAndFallbackTests(unittest.TestCase):
         second = experiment.make_alias_map(['c', 'a', 'b'], random.Random(2025))
         self.assertEqual(first, second)
 
+    def test_history_gate_uses_distinct_assets_and_stable_cohort_ties(self):
+        users = ['u3', 'u1', 'u2']
+        history = {'u3': {'a': 4, 'b': 1}, 'u1': {'c': 1, 'd': 1}, 'u2': {'e': 2}}
+        selected, lengths = experiment.select_long_history_users(users, history, 2)
+        self.assertEqual(selected, ['u3', 'u1'])
+        self.assertEqual(lengths, {'u3': 2, 'u1': 2, 'u2': 1})
+
     def test_malformed_qwen_response_falls_back_to_rrf(self):
         ids = [f'id{i}' for i in range(50)]
         aliases = {f'item_{i:03d}': isin for i, isin in enumerate(ids)}
