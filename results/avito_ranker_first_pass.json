@@ -1,0 +1,15 @@
+{
+  "scope": "Official AVITO course Ranker, initial Metal FP16 run with infrastructure fallbacks",
+  "metrics": {
+    "users": 1000,
+    "nonempty_truth_users": 149,
+    "empty_truth_users": 851,
+    "ndcg_at_10": 0.03207602198859759,
+    "ndcg_at_10_nonempty": 0.21527531535971536
+  },
+  "protocol_sha256": "ed65b0fe223f6c0821d98e7a6bd4fa2cc419d1485d69bab4c49b090348e84b76",
+  "predictions_sha256": "515cd537467258e4b7fe53f2ed6ecbc6d64a076f3ddb47d3fd957f5d5bcc80b7",
+  "accepted": 5,
+  "metal_oom": 995,
+  "total": 1000
+}
