@@ -1,0 +1,81 @@
+{
+  "scope": "April development",
+  "cohort": 100,
+  "calls": 20,
+  "eligible_assets": 763,
+  "selected_users_with_buys": 8,
+  "served_lists_different_from_rrf": 20,
+  "valid_replies": 20,
+  "selective_csv_score": {
+    "users": 100,
+    "nonempty_truth_users": 16,
+    "ndcg_at_10": 0.05143605329230153,
+    "ndcg_at_10_nonempty": 0.3214753330768846
+  },
+  "rrf_all": 0.05803569135531036,
+  "initial_order_all": 0.022283994476184198,
+  "selected_cases_with_purchases": [
+    {
+      "position": 22,
+      "relevant_count": 1,
+      "fallback": false,
+      "rrf": 0.0,
+      "selective": 0.38685280723454163
+    },
+    {
+      "position": 42,
+      "relevant_count": 3,
+      "fallback": false,
+      "rrf": 0.9060254355346823,
+      "selective": 0.0
+    },
+    {
+      "position": 43,
+      "relevant_count": 2,
+      "fallback": false,
+      "rrf": 0.5706417189553201,
+      "selective": 0.6131471927654584
+    },
+    {
+      "position": 46,
+      "relevant_count": 1,
+      "fallback": false,
+      "rrf": 0.0,
+      "selective": 1.0
+    },
+    {
+      "position": 58,
+      "relevant_count": 1,
+      "fallback": false,
+      "rrf": 0.0,
+      "selective": 0.0
+    },
+    {
+      "position": 74,
+      "relevant_count": 1,
+      "fallback": false,
+      "rrf": 1.0,
+      "selective": 0.0
+    },
+    {
+      "position": 81,
+      "relevant_count": 2,
+      "fallback": false,
+      "rrf": 0.6509209298071326,
+      "selective": 0.6240505200038379
+    },
+    {
+      "position": 92,
+      "relevant_count": 3,
+      "fallback": false,
+      "rrf": 0.15642624200758548,
+      "selective": 0.0
+    }
+  ],
+  "sha256": {
+    "protocol.json": "3bf1aaa84b865035984cbc9d5318a0e492e382f51ec15fd5ffa8a361941512d4",
+    "frozen_inputs.jsonl": "0a75c0f4879f8b4365d4033f0b508830b1982436d5832c4e3d368b7b5d3d9045",
+    "responses.jsonl": "ad2ac2bc09bb9875fb74829ff44c34d20ae5b27176c88befdfc55ab81603c379",
+    "selective_predictions.csv": "b3c866404aa14869e4765ebb8ef3eb102974d96dbc531df3c6adabd85a909bf8"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "split": "april_selective",
+  "cutoff": "2021-04-01",
+  "label_window": [
+    "2021-04-01",
+    "2021-05-01"
+  ],
+  "protocol_hash": "5d82f98c217d8a83c7f10bb811c8d1fee1a51df4b3ed40d95de9f50c6e596500",
+  "users": 100,
+  "selected_users": 20,
+  "model_attempts": 20,
+  "calls_saved_vs_full_cohort": 80,
+  "call_reduction_fraction": 0.8,
+  "qwen_valid_responses": 20,
+  "qwen_rrf_fallbacks": 0,
+  "qwen_fallback_reasons": {},
+  "model_load_seconds_total": 28.676819167798385,
+  "constraint_setup_seconds_total": 8.401546000037342,
+  "generation_seconds_total": 295.0020705850329,
+  "metrics": {
+    "popularity": {
+      "users": 100,
+      "nonempty_truth_users": 16,
+      "empty_truth_users": 84,
+      "ndcg_at_10": 0.04371148220154975,
+      "ndcg_at_10_nonempty": 0.27319676375968593
+    },
+    "cbf": {
+      "users": 100,
+      "nonempty_truth_users": 16,
+      "empty_truth_users": 84,
+      "ndcg_at_10": 0.046555107324920714,
+      "ndcg_at_10_nonempty": 0.29096942078075444
+    },
+    "latest_buy": {
+      "users": 100,
+      "nonempty_truth_users": 16,
+      "empty_truth_users": 84,
+      "ndcg_at_10": 0.08734450615786699,
+      "ndcg_at_10_nonempty": 0.5459031634866687
+    },
+    "latest_buy_or_sell": {
+      "users": 100,
+      "nonempty_truth_users": 16,
+      "empty_truth_users": 84,
+      "ndcg_at_10": 0.0843222755875086,
+      "ndcg_at_10_nonempty": 0.5270142224219287
+    },
+    "rrf": {
+      "users": 100,
+      "nonempty_truth_users": 16,
+      "empty_truth_users": 84,
+      "ndcg_at_10": 0.05803569135531036,
+      "ndcg_at_10_nonempty": 0.36272307097068973
+    },
+    "qwen_top20_history": {
+      "users": 100,
+      "nonempty_truth_users": 16,
+      "empty_truth_users": 84,
+      "ndcg_at_10": 0.05143605329230153,
+      "ndcg_at_10_nonempty": 0.3214753330768846
+    }
+  },
+  "experiment_commit": "50b79d264440f9717d97b719e9c414d33e894dcd",
+  "model_load_plus_constraint_setup_plus_worker_wall_seconds": 333.1231720838696,
+  "timing_scope": "Four MPS FP16 blocks of five. Model load, decoder setup and worker loop measured. Parent process and interpreter startup are excluded."
+}
