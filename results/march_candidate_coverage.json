@@ -1,0 +1,32 @@
+{
+  "cutoff": "2021-03-01",
+  "end_exclusive": "2021-03-31",
+  "scope": "Development diagnostic only; zero model calls",
+  "all_users": {
+    "users": 100,
+    "users_with_purchases": 25,
+    "users_with_tail_hits": 10,
+    "user_asset_pairs": 48,
+    "in_prefix": 30,
+    "elsewhere_in_pool": 13,
+    "outside_pool": 5
+  },
+  "users_with_free_slots": {
+    "users": 90,
+    "users_with_purchases": 17,
+    "users_with_tail_hits": 6,
+    "user_asset_pairs": 29,
+    "in_prefix": 19,
+    "elsewhere_in_pool": 7,
+    "outside_pool": 3
+  },
+  "routed_users": {
+    "users": 10,
+    "users_with_purchases": 5,
+    "users_with_tail_hits": 0,
+    "user_asset_pairs": 10,
+    "in_prefix": 10,
+    "elsewhere_in_pool": 0,
+    "outside_pool": 0
+  }
+}
