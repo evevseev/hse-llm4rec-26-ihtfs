@@ -1,0 +1,76 @@
+{
+  "scope": "Development replay; no new model calls",
+  "windows": {
+    "april": {
+      "cutoff": "2021-04-01",
+      "end_exclusive": "2021-05-01",
+      "users": 100,
+      "with_buys": 16,
+      "gate_selected": 20,
+      "different_from_matched_control": 11,
+      "changed_users_with_purchases": 4,
+      "model_calls_needed": 11,
+      "accepted_calls": 11,
+      "metrics": {
+        "rrf": {
+          "all": 0.05803569135531036,
+          "with_buys": 0.36272307097068973
+        },
+        "latest_buy": {
+          "all": 0.08734450615786699,
+          "with_buys": 0.5459031634866687
+        },
+        "selective": {
+          "all": 0.05143605329230153,
+          "with_buys": 0.3214753330768846
+        },
+        "recency_rrf": {
+          "all": 0.09165127173860091,
+          "with_buys": 0.5728204483662557
+        },
+        "recency_selective": {
+          "all": 0.09165127173860091,
+          "with_buys": 0.5728204483662557
+        }
+      },
+      "source_protocol_hash": "5d82f98c217d8a83c7f10bb811c8d1fee1a51df4b3ed40d95de9f50c6e596500",
+      "raw_responses_sha256": "ad2ac2bc09bb9875fb74829ff44c34d20ae5b27176c88befdfc55ab81603c379"
+    },
+    "june": {
+      "cutoff": "2021-06-01",
+      "end_exclusive": "2021-07-01",
+      "users": 100,
+      "with_buys": 11,
+      "gate_selected": 20,
+      "different_from_matched_control": 10,
+      "changed_users_with_purchases": 2,
+      "model_calls_needed": 11,
+      "accepted_calls": 10,
+      "metrics": {
+        "rrf": {
+          "all": 0.03553592418793942,
+          "with_buys": 0.3230538562539947
+        },
+        "latest_buy": {
+          "all": 0.027722649787649066,
+          "with_buys": 0.2520240889786279
+        },
+        "selective": {
+          "all": 0.021553047991112642,
+          "with_buys": 0.19593679991920582
+        },
+        "recency_rrf": {
+          "all": 0.027543965222173023,
+          "with_buys": 0.25039968383793654
+        },
+        "recency_selective": {
+          "all": 0.024389316454315735,
+          "with_buys": 0.22172105867559758
+        }
+      },
+      "source_protocol_hash": "96247b648a2c13348a0d944284102d1c2f3de21553450cb9d132abdb50493beb",
+      "raw_responses_sha256": "b7b1e538a7547c17ac47ded26273a29a76625a25eb7616d40c515e3860b0df88"
+    }
+  },
+  "adopt_recency_prefix": true
+}

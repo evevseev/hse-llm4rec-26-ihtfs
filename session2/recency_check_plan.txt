@@ -1,0 +1,7 @@
+Development sensitivity check, fixed before scoring this variant on 2026-12-10.
+Keep the candidate pool and the original order of the prompt unchanged.
+Retain eligible assets in the user's past Buy history in descending order of last Buy, up to 10. Use the existing history tie rule.
+Fill any remaining ranks from the existing accepted Qwen list for the longest-history 20 percent or from RRF for the other users. On a parser failure use RRF for the fill.
+A user whose history fills all ten ranks needs no model call. Compare with the identical prefix followed by RRF for everybody.
+Use saved June and April responses. The June gate must be rebuilt from all pre-cutoff eligible purchases, before the prompt cap of 20.
+Adopt this single change for the final run only if the resulting all-user nDCG@10 is at least that of the unprotected selective method in both development windows and strictly higher in at least one. Otherwise keep the pre-existing selective method. Do not select variants on FKN or AVITO results.
