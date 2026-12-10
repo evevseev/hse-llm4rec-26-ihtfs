@@ -17,11 +17,15 @@ when both rank the same candidate pool built from past purchases, content
 similarity, and popularity on FAR-Trans?
 
 The first planned comparison uses the starter's 100-user teaching cohort.
-The final shared benchmark protocol is pending. The output is a top-10 asset
+The final AVITO comparison uses the supplied 1,000-user list and the September 2021 cutoff. The output is a top-10 asset
 list; accuracy against future purchases does not measure investment suitability
 or profit.
 
-## Current status
+## Final submission
+
+The [AVITO reproduction instructions](avito/README.md) link the frozen code, evaluator result and user-level verification.
+
+## Development history
 
 Session 2 implements a frozen 50-candidate pool, RRF, and the Qwen reranker.
 June A/B were run on 100 users each. Strict JSON validation rejected every

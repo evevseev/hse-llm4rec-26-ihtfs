@@ -1,0 +1,28 @@
+{
+  "users": 1000,
+  "rows": 10000,
+  "nonempty": 149,
+  "calls": 108,
+  "accepted": 93,
+  "changed_lists": 93,
+  "ndcg": 0.06724188855718924,
+  "nonempty_ndcg": 0.4512878426656996,
+  "control_ndcg": 0.06740904901215546,
+  "changed_scores": [
+    {
+      "user_position": 246,
+      "user_id": "579271208E29587815B6",
+      "prefix_length": 5,
+      "relevant_assets": 3,
+      "served_ndcg": 0.0,
+      "control_ndcg": 0.16716045496620227,
+      "served_hits": [],
+      "control_hits": [
+        [
+          6,
+          "GRS434003000"
+        ]
+      ]
+    }
+  ]
+}
