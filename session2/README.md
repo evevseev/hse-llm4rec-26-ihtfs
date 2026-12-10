@@ -199,3 +199,15 @@ data/venv/bin/python session2/posthoc_fence_repair.py \
 ```bash
 data/venv/bin/python -m unittest discover -s session2 -p 'test_*.py' -v
 ```
+
+## External user list
+
+Run from the repository root with the FAR-Trans starter and model installed as in QUICKSTART.
+Set PACKAGE to the directory containing the supplied protocol and user file. Use a new OUT for each protocol.
+
+```bash
+PYTHONPATH=data/session3-deps data/venv/bin/python session2/protocol_final.py prepare --protocol "$PACKAGE/protocol.json" --data-dir data/FAR-Trans --output-dir "$OUT"
+PYTHONPATH=data/session3-deps data/venv/bin/python session2/protocol_final.py run --output-dir "$OUT" --device mps
+```
+
+Preparation runs on CPU. Check the user count, dates and planned call count in the manifests before running inference. For CUDA select `--device cuda`. Repeating the run command resumes the same settings. The longest-history fifth of the list is eligible for Qwen. Users with ten distinct past purchases already have a complete ranking. The submitted `predictions.csv` contains one method and ten rows per user. Join `frozen_inputs.jsonl`, `responses.jsonl` and `inference_log.jsonl` by user ID to trace the prompt, raw answer, parser decision and ten served rows. The matched control is in `control_rankings.jsonl`. Score the exact submission CSV with the evaluator supplied with the same protocol.
