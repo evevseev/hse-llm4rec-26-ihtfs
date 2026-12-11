@@ -8,6 +8,10 @@ HSE coursework (2026), LLM4Rec: AI-Assisted Recommender Systems.
 - Evgeny Vasilyevich Evseev
 - Valentina Aleksandrovna Plastinina
 
+Roman tested Qwen's choice of purchase-history decay against a fixed rule on 100 June users and compared repeat-purchase rankings on 500 July users. [June evidence](https://github.com/rozepo/RecSys-LLMs/blob/db99b1af4243fe738ba6badb9b504f503c611ba2/project/roman-hw3/summary.json) and [July evidence](https://github.com/rozepo/RecSys-LLMs/blob/db99b1af4243fe738ba6badb9b504f503c611ba2/project/roman-hw3/repeat_summary.json).
+
+Evgeny chose the fixed-pool comparison, requested the prompt-order control and tested constrained decoding with a coding assistant. [June verification](session3/eval/verify_june.py) and [official AVITO results](results/avito_final.json).
+
 Valentina compared strict and robust parsing on the June development cohort and checked nDCG@10 by hand for one user. [Session 3 code and results](https://github.com/PlastininaVA/hse-llm4rec-26-ihtfs/tree/84090fc604810049bcc14b386091d1e8423b949d/session3).
 
 ## Research question
