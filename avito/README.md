@@ -25,3 +25,9 @@ python3 avito/verify.py --package "$PACKAGE" --data data/FAR-Trans --evidence "$
 ```
 
 This checks the file and prompt hashes, eligible assets, distinct ranks and identifiers, raw answers and serving decisions. It independently computes nDCG from the final and matched lists using the course loader's labels and identifies the user whose score changed.
+
+## Supplied Ranker
+
+The [complete evaluation](../results/avito_ranker_final.json) scored 0.034644058199752525 on 1,000 users. The original CBF order scored 0.03207602198859759. The course parser accepted 709 lists and served its fallback for 291 users. The final code archive includes the raw replies and the exact predictions.
+
+For fresh MLX inference, copy the three [reference runner files](ranker/) into `final/preflight/` alongside the team clone, following the directory layout and commands in the submission archive's README. The team method and the supplied Ranker use separate models.

@@ -1,0 +1,33 @@
+{
+  "evaluator": {
+    "method": "llmrank",
+    "protocol_sha256": "ed65b0fe223f6c0821d98e7a6bd4fa2cc419d1485d69bab4c49b090348e84b76",
+    "predictions_sha256": "8b3f5d26e05e9887c9021cbed6cd87ec29bc1983553825c228ea3eee81c8da2b",
+    "excluded_rows": {
+      "reconstructed_initial_position_rows": 38019
+    },
+    "metrics": {
+      "users": 1000,
+      "nonempty_truth_users": 149,
+      "empty_truth_users": 851,
+      "ndcg_at_10": 0.034644058199752525,
+      "ndcg_at_10_nonempty": 0.23251045771645992
+    }
+  },
+  "control": {
+    "users": 1000,
+    "nonempty_truth_users": 149,
+    "empty_truth_users": 851,
+    "ndcg_at_10": 0.03207602198859759,
+    "ndcg_at_10_nonempty": 0.21527531535971536
+  },
+  "fallbacks": 291,
+  "real_answers": 991,
+  "reasons": {
+    "ValueError: ISIN outside candidate set": 245,
+    "ValueError: Expected exactly ten string ISINs": 7,
+    "ValueError: Duplicate ISINs": 30,
+    "ValueError: Prompt exceeds the fixed context budget; reduce candidate/history count": 9
+  },
+  "unique_requests": 897
+}
